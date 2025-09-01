@@ -13,6 +13,7 @@ class WeatherScreen extends StatefulWidget {
 }
 
 class _WeatherScreenState extends State<WeatherScreen> {
+  Future<Map<String, dynamic>> weatherData = Future.value({});
   String cityName = 'London';
   Future<Map<String, dynamic>> getCurrentWeatherData() async {
     try {
@@ -59,13 +60,12 @@ class _WeatherScreenState extends State<WeatherScreen> {
     }
   }
 
-  void getUserLocation() async {
-    //first allow location access then only get the location
-  }
+  void getUserLocation() async {}
 
   @override
   void initState() {
     super.initState();
+    weatherData = getCurrentWeatherData();
     getUserLocation();
   }
 
@@ -82,13 +82,15 @@ class _WeatherScreenState extends State<WeatherScreen> {
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: () {
-              setState(() {});
+              setState(() {
+                weatherData = getCurrentWeatherData();
+              });
             },
           ),
         ],
       ),
       body: FutureBuilder(
-        future: getCurrentWeatherData(),
+        future: weatherData,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(child: CircularProgressIndicator());
