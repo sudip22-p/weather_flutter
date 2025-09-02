@@ -31,9 +31,27 @@ class _WeatherScreenState extends State<WeatherScreen> {
       final forecastUrl = Uri.parse(
         'https://api.openweathermap.org/data/2.5/forecast?lat=$lat&lon=$lon&units=metric&APPID=$openWeatherApiKey',
       );
-      final weatherResponse = await http.get(weatherUrl);
+      final weatherResponse = await http
+          .get(weatherUrl)
+          .timeout(
+            const Duration(seconds: 5),
+            onTimeout: () {
+              throw Exception(
+                'Connection timed out. Check your internet connection.',
+              );
+            },
+          );
       final weatherData = json.decode(weatherResponse.body);
-      final forecastResponse = await http.get(forecastUrl);
+      final forecastResponse = await http
+          .get(forecastUrl)
+          .timeout(
+            const Duration(seconds: 5),
+            onTimeout: () {
+              throw Exception(
+                'Connection timed out. Check your internet connection.',
+              );
+            },
+          );
       final forecastData = json.decode(forecastResponse.body);
       if (weatherResponse.statusCode != 200 ||
           forecastResponse.statusCode != 200) {
@@ -42,7 +60,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
       final data = {'weather': weatherData, 'forecast': forecastData};
       return data;
     } catch (e) {
-      throw "An unexpected Error Occurred. Please reload.";
+      throw "An unexpected Error Occurred.\nCheck your internet connection & reload.";
     }
   }
 
@@ -186,7 +204,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
                     snapshot.data!['forecast'] == null) {
                   return Center(
                     child: Text(
-                      'No weather data available.',
+                      'Loading the weather data .....',
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   );
