@@ -1,16 +1,37 @@
-# weather_app
+# Weather App
 
-A new Flutter project.
+Weather App is a Flutter application that provides real-time weather updates using your device’s location. It is designed to be simple, fast, and user-friendly.
 
-## Getting Started
+## Highlights
 
-This project is a starting point for a Flutter application.
+- Uses Geolocator to fetch device location
+- Fetches weather data from OpenWeatherMap API
+- HTTP package for API requests
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Current weather information based on location
+- Weather forecast (multi-day)
+- Error handling for location permissions and services
+- Clean and simple interface
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How Location Works
+
+The app uses the following logic to get your location:
+
+- Checks if location services are enabled
+- Requests location permissions if not already granted
+- Handles denied and permanently denied permissions
+- Fetches latitude and longitude using Geolocator
+
+## Screenshots
+
+<table>
+	<tr>
+		<td colspan="2" align="center"><img src="assets/screenshots/weather_1.jpg" width="300"></td>
+	</tr>
+	<tr>
+		<td><img src="assets/screenshots/weather_3.jpg" width="300"></td>
+		<td><img src="assets/screenshots/weather_4.jpg" width="300"></td>
+	</tr>
+</table>
